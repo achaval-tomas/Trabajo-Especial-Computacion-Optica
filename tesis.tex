@@ -211,21 +211,61 @@ En conclusión, la industria vió un potencial de mejora exponencial en el mundo
 
 En este capítulo presentaremos los fundamentos físicos que permiten manipular luz, habilitando el paradigma de computación all-optical. Una gran fuente de inspiración para las siguientes explicaciones ha sido el libro \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.
 
-\section{Conceptos básicos}
-
-Antes de adentrarnos en los modelos matemáticos con los que se puede describir a la luz, resulta útil familiarizarnos con algunos conceptos simples y reglas de notación.
-
-La \textbf{velocidad de la luz} se representa usualmente con la letra $c$. Utilizaremos también $c_0 \approx 300000km/s$ para referirnos a la velocidad de propagación de la luz en el vacío, siendo este valor el máximo que esta puede alcanzar.
-
-El \textbf{índice de refracción} es una propiedad de cada material y permite predecir los cambios que ocurrirán en la velocidad y dirección de un haz de luz que pasa de un material a otro. Este se denota con la letra $n$ y su valor está dado por $c_0/c$, donde $c$ es la velocidad de la luz a través del material. Notar que en el vacío se tiene que $n = c_0/c_0 = 1$ y que todos los materiales tienen un indice de refracción $n \geq 1$. Conociendo el indice de refracción de un material, también se puede calcular la velocidad de la luz propagándose a través de él como $c = c_0/n$.
-
 \section{Formas de describir la luz}
 
 Para poder entender las interacciones de la luz con distintos materiales o con más luz, es conveniente establecer un modelo matemático que la describa. Hay muchas formas de hacerlo, con distintos niveles de abstracción dependiendo de la escala a la que se trabaje y de los fenómenos que se deseen describir. Veremos tres de ellas con el objetivo de más adelante poder describir lo que ocurre dentro de los dispositivos ópticos que permiten realizar operaciones lógicas y transportar luz.
 
 \subsection{La luz en forma de rayos}
 
-Esta es la abstracción más simple. Aquí la luz se visualiza como una línea recta cuando se mueve a través de un material homogéneo, describiendo de forma suficientemente precisa los comportamientos a grandes escalas. Resulta útil para entender principios básicos como el comportamiento de la luz cuando viaja a través de materiales con distintos índices de refracción. Es demasiado abstracta para describir los fenómenos más importantes de la computación óptica, pero la utilizaremos a modo de introducción.
+La óptica de rayos u óptica geométrica es la abstracción más simple que veremos y fue una de las primeras teorías en ser desarrolladas. Aquí la luz se visualiza como una línea recta cuando se mueve a través de un material homogéneo, describiendo de forma suficientemente precisa los comportamientos a grandes escalas. Resulta útil para entender principios básicos como el comportamiento de la luz cuando pasa de un material a otro o las condiciones necesarias para guiarla a través de un medio. Es una teoría demasiado abstracta para describir los fenómenos que nos permiten manipular luz para realizar operaciones lógicas, pero la utilizaremos a modo de introducción para presentar también algunos conceptos básicos.
+
+Empezaremos por la \textbf{velocidad de la luz}, que se representa usualmente con la letra $c$. Utilizaremos también $c_0 \approx 300000km/s$ para referirnos a la velocidad de propagación de la luz en el vacío, siendo este valor el máximo que esta puede alcanzar.
+
+El \textbf{índice de refracción} es una propiedad de cada material y permite predecir los cambios que ocurrirán en la velocidad y dirección de un rayo de luz que pasa de un material a otro. Este se denota con la letra $n$ y su valor está dado por $c_0/c$, donde $c$ es la velocidad de la luz a través del material. Notar que en el vacío se tiene que $n = c_0/c_0 = 1$ y que todos los materiales tienen un indice de refracción $n \geq 1$. Conociendo el indice de refracción de un material, también se puede calcular la velocidad de la luz propagándose a través de él como $c = c_0/n$. Así, el timepo que tarda la luz en recorrer una distancia $d$ es $d/c = nd/c_0$ lo cual es proporcional al producto $nd$ que llamaremos \textbf{distancia óptica}.
+
+El principio de Fermat establece que los rayos de luz normalmente recorren el camino de menor distancia óptica. En el caso de un material homogéneo cuyo índice de refracción es constante, este camino es lógicamente una línea recta entre dos puntos. Si el material es inhomogéneo con un índice de refracción $n(\mathbf{r})$ que depende de la posición $\mathbf{r} = (x, y, z)$, el principio se mantiene pero la distancia óptica que usualmente se minimiza es $\int_A^B n(\mathbf{r})\, ds$ donde $ds$ representa el elemento diferencial de longitud a lo largo del recorrido desde un punto $A$ hasta un punto $B$.
+
+Cuando un rayo de luz llega a la superficie límite entre dos materiales, este se divide en dos: un rayo \textbf{reflejado} y otro \textbf{refractado} o transmitido. La proporción en la que esta división ocurre no se puede explicar con la teoría de rayos.
+
+Supongamos que la luz viene viajando por un medio con índice de refracción $n_1$ en un ángulo $\theta_1$ con respecto a la normal de la superficie límite entre los materiales en el punto donde se refleja. La reflexión es el fenómeno que todos conocemos. Si la superficie límite fuera por ejemplo un espejo, no habría un rayo refractado y toda la luz seguiría la \textit{ley de reflexión} que indica que el rayo reflejado viaja en el plano de incidencia y el ángulo de reflexión es igual al de incidencia $\theta_1$. En otro caso, tendremos una proporción del rayo incidente que será refractada o transmitida hacia el otro material. Este rayo también viajará en el plano de incidencia, pero lo hará con un ángulo $\theta_2$ que se relaciona con $\theta_1$ por la ley de Snell:
+
+{
+\large
+\begin{equation}
+\label{snellLaw}
+    n_1\sin\theta_1 = n_2\sin\theta_2
+    \tag*{Ley de Snell}
+\end{equation}
+}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figuras/fisica/reflection_refraction.png}
+    \caption{Reflexión y refracción de un rayo de luz en el límite entre dos materiales. Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
+    \label{fig:reflectionAndRefraction}
+\end{figure}
+
+Lo anterior es suficiente para describir el comportamiento de algunos componentes ópticos simples tales como espejos, lentes y guías de luz. Nos enfocaremos en lo último.
+
+Para poder guiar luz a través de un medio tal como una fibra óptica que no es simplemente una línea recta, es necesario que el rayo de luz que viaja por su interior siempre se refleje internamente y no se vaya perdiendo en partes refractadas hacia el exterior. A esto se le llama \textbf{reflexión interna total (RIT)}. Si elegimos materiales donde $n_1 > n_2$, tenemos que el ángulo de refracción es mayor al de incidencia y esa es la configuración necesaria para lograr RIT. En la fibra óptica, el material con índice de refracción $n_1$ se suele llamar \textit{core} y está rodeado por otro material de índice $n_2$ llamado \textit{cladding}. Es necesario también que el ángulo de incidencia $\theta_1$ sea siempre mayor que el ángulo crítico
+
+{
+\large
+\begin{equation}
+    \theta_c = \sin^{-1}\left(\frac{n_2}{n_1}\right)
+    \tag*{Ángulo crítico}
+\end{equation} 
+}
+
+\noindent
+ya que $\theta_1 = \theta_c$ es el punto exacto donde $n_1\sin\theta_c = n2$ y por la ley de Snell tendríamos un ángulo de refracción $\theta_2 = 90°$. A partir de ese punto, incrementar $\theta_1$ a valores mayores que $\theta_c$ requeriría que $\sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1$ sea mayor que $1$ pues su valor es $1$ en el ángulo crítico, $\frac{n_1}{n_2} > 1$ es constante y $\sin\theta_1$ crece mientras el ángulo de incidencia se acerca al máximo de $90°$. No es posible que el seno de un ángulo sea mayor a $1$ por lo tanto no ocurre la refracción y la totalidad del rayo de luz es reflejado en la superficie límite entre los materiales como si se tratara de un espejo perfecto.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.9\textwidth]{figuras/fisica/fiberoptic.png}
+    \caption{Estructura de la fibra óptica y un rayo de luz siendo guiado en su interior por reflexión interna total. Aquí $\theta$ representa el ángulo respecto al eje de la fibra óptica, por lo que su ángulo complementario $\bar{\theta} = 90° - \theta$ corresponde al ángulo de incidencia entre los materiales. Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
+    \label{fig:fiberOptic}
+\end{figure}
 
 \subsection{La luz en forma de ondas}
 
