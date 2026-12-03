@@ -227,7 +227,7 @@ El principio de Fermat establece que los rayos de luz normalmente recorren el ca
 
 Cuando un rayo de luz llega a la superficie límite entre dos materiales, este se divide en dos: un rayo \textbf{reflejado} y otro \textbf{refractado} o transmitido. La proporción en la que esta división ocurre no se puede explicar con la teoría de rayos.
 
-Supongamos que la luz viene viajando por un medio con índice de refracción $n_1$ en un ángulo $\theta_1$ con respecto a la normal de la superficie límite entre los materiales en el punto donde se refleja. La reflexión es el fenómeno que todos conocemos. Si la superficie límite fuera por ejemplo un espejo, no habría un rayo refractado y toda la luz seguiría la \textit{ley de reflexión} que indica que el rayo reflejado viaja en el plano de incidencia y el ángulo de reflexión es igual al de incidencia $\theta_1$. En otro caso, tendremos una proporción del rayo incidente que será refractada o transmitida hacia el otro material. Este rayo también viajará en el plano de incidencia, pero lo hará con un ángulo $\theta_2$ que se relaciona con $\theta_1$ por la ley de Snell:
+Supongamos que la luz viene viajando por un medio con índice de refracción $n_1$ hacia otro con índice $n_2$, en un ángulo $\theta_1$ con respecto a la normal de la superficie límite entre los materiales en el punto donde la alcanza. La reflexión es el fenómeno que todos conocemos. Si la superficie límite fuera por ejemplo un espejo, no habría un rayo refractado y toda la luz seguiría la \textit{ley de reflexión} que indica que el rayo reflejado viaja en el plano de incidencia y el ángulo de reflexión es igual al de incidencia $\theta_1$. En otro caso, tendremos una proporción del rayo incidente que será refractada o transmitida hacia el otro material. Este rayo también viajará en el plano de incidencia, pero lo hará con un ángulo $\theta_2$ que se relaciona con $\theta_1$ por la ley de Snell:
 
 {
 \large
@@ -247,7 +247,7 @@ Supongamos que la luz viene viajando por un medio con índice de refracción $n_
 
 Lo anterior es suficiente para describir el comportamiento de algunos componentes ópticos simples tales como espejos, lentes y guías de luz. Nos enfocaremos en lo último.
 
-Para poder guiar luz a través de un medio tal como una fibra óptica que no es simplemente una línea recta, es necesario que el rayo de luz que viaja por su interior siempre se refleje internamente y no se vaya perdiendo en partes refractadas hacia el exterior. A esto se le llama \textbf{reflexión interna total (RIT)}. Si elegimos materiales donde $n_1 > n_2$, tenemos que el ángulo de refracción es mayor al de incidencia y esa es la configuración necesaria para lograr RIT. En la fibra óptica, el material con índice de refracción $n_1$ se suele llamar \textit{core} y está rodeado por otro material de índice $n_2$ llamado \textit{cladding}. Es necesario también que el ángulo de incidencia $\theta_1$ sea siempre mayor que el ángulo crítico
+Para poder guiar luz a través de un medio tal como una fibra óptica que no es simplemente una línea recta, es necesario que el rayo de luz que viaja por su interior siempre se refleje internamente al llegar a los bordes y no se vaya perdiendo en partes refractadas hacia el exterior. A esto se le llama \textbf{reflexión interna total (RIT)}. Para lograrlo, es necesario que la luz viaje por un medio de índice de refracción $n_1$ que esté rodeado por otro con índice $n_2 < n_1$. En la fibra óptica, el material con índice de refracción $n_1$ se suele llamar \textit{core} y el que lo rodea, \textit{cladding}. Con esta configuración tenemos que el ángulo de refracción será siempre mayor al de incidencia. Luego, debemos asegurar que el ángulo de incidencia $\theta_1$ sea siempre mayor que el ángulo crítico
 
 {
 \large
@@ -258,7 +258,7 @@ Para poder guiar luz a través de un medio tal como una fibra óptica que no es 
 }
 
 \noindent
-ya que $\theta_1 = \theta_c$ es el punto exacto donde $n_1\sin\theta_c = n2$ y por la ley de Snell tendríamos un ángulo de refracción $\theta_2 = 90°$. A partir de ese punto, incrementar $\theta_1$ a valores mayores que $\theta_c$ requeriría que $\sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1$ sea mayor que $1$ pues su valor es $1$ en el ángulo crítico, $\frac{n_1}{n_2} > 1$ es constante y $\sin\theta_1$ crece mientras el ángulo de incidencia se acerca al máximo de $90°$. No es posible que el seno de un ángulo sea mayor a $1$ por lo tanto no ocurre la refracción y la totalidad del rayo de luz es reflejado en la superficie límite entre los materiales como si se tratara de un espejo perfecto.
+ya que $\theta_1 = \theta_c$ es el punto exacto donde $n_1\sin\theta_c = n2$ y por la ley de Snell tendríamos un ángulo de refracción $\theta_2 = 90°$, el máximo posible. A partir de ese punto, incrementar $\theta_1$ a valores mayores que $\theta_c$ requeriría que $\sin\theta_2 = \frac{n_1}{n_2}\sin\theta_1$ sea mayor que $1$ pues su valor es $1$ en el ángulo crítico, $\frac{n_1}{n_2} > 1$ es constante y $\sin\theta_1$ crece mientras el ángulo de incidencia se acerca al máximo de $90°$. No es posible que el seno de un ángulo sea mayor a $1$ por lo tanto no ocurre la refracción y la totalidad del rayo de luz es reflejado en la superficie límite entre los materiales como si se tratara de un espejo perfecto.
 
 \begin{figure}[htbp]
     \centering
@@ -266,6 +266,8 @@ ya que $\theta_1 = \theta_c$ es el punto exacto donde $n_1\sin\theta_c = n2$ y p
     \caption{Estructura de la fibra óptica y un rayo de luz siendo guiado en su interior por reflexión interna total. Aquí $\theta$ representa el ángulo respecto al eje de la fibra óptica, por lo que su ángulo complementario $\bar{\theta} = 90° - \theta$ corresponde al ángulo de incidencia entre los materiales. Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
     \label{fig:fiberOptic}
 \end{figure}
+
+Una forma de transmitir datos binarios a través de una guía de luz es representar los '1's con pulsos de luz y los '0's con su ausencia. Visualmente dentro de esta teoría, sería un rayo entrecortado que viaja por un medio hasta llegar a un detector que mide la duración de cada intervalo de presencia o ausencia de luz para convertirlos en secuencias de unos y ceros. Este tipo de codificación "on-off" no es el más común en las comunicaciones ópticas pero se acerca a lo utilizado en la computación óptica digital, aunque la interacción entre estos pulsos y la lógica que se implementa con ellos no puede ser explicada con esta visión geométrica. Para ello debemos avanzar a una teoría menos abstracta.
 
 \subsection{La luz en forma de ondas}
 
