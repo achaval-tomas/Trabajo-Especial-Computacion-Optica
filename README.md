@@ -6,7 +6,7 @@
 |---|---|
 | **1. Introducción** | Versión 1 |
 | **2. Historia de la computación óptica** | Versión 1, agregar gráficos sobre la DOC-II |
-| **3. Fundamentos físicos** | En proceso, escribir introducción más extensa usando la luz en forma de rayos antes de pasar a ondas |
+| **3. Fundamentos físicos** | En proceso, empezando sección de luz en forma de ondas |
 | **4. Modelado y simulación** |  |
 | **5. Resurgimiento de la computación óptica** |  |
 | **6. Arquitecturas ópticas modernas** |  |
