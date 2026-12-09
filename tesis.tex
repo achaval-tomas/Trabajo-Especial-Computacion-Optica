@@ -251,6 +251,7 @@ Para poder guiar luz a través de un medio tal como una fibra óptica que no es 
 
 {
 \large
+\setlength{\belowdisplayshortskip}{18pt}
 \begin{equation}
     \theta_c = \sin^{-1}\left(\frac{n_2}{n_1}\right)
     \tag*{Ángulo crítico}
@@ -271,16 +272,41 @@ Una forma de transmitir datos binarios a través de una guía de luz es represen
 
 \subsection{La luz en forma de ondas}
 
-El modelo matemático que mejor nos permite explicar los fenómenos más relevantes para la computación óptica, como la interferencia que veremos a continuación, es el de la luz en forma de ondas. La siguiente ecuación nos permite realizar un primer acercamiento a una descripción completa de una onda monocromática de luz:
+Uno de los principales fenómenos ópticos con los que se implementan operaciones lógicas es la interferencia, y ocurre cuando dos haces de luz se superponen en un medio. La teoría anterior no nos permite explicarlo, por lo que ahora modelaremos a la luz como una función escalar llamada \textbf{función de onda} la cual satisface una ecuación diferencial de segundo orden llamada \textbf{ecuación de onda}. 
+
+La función de onda será denotada por $u(\mathbf{r},t)$ donde $\mathbf{r} = (x, y, z)$ es la posición y $t$ el tiempo. Toda función que satisfaga la siguiente ecuación describe a una posible onda de luz:
 
 {
 \large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+\label{waveEquation}
+    \nabla^2 u - \frac{1}{c^2}\frac{\partial^2 u}{\partial t^2} = 0
+    \tag*{\makebox[10pt][r]{Ecuación de onda}}
+\end{equation}
+}
+
+\noindent
+donde \(\nabla^2\) es el operador Laplaciano, dado por
+$
+\nabla^2 = \frac{\partial^2}{\partial x^2}
++ \frac{\partial^2}{\partial y^2}
++ \frac{\partial^2}{\partial z^2}
+$
+en coordenadas cartesianas. 
+
+Así, un posible modelo matemático para una onda de luz monocromática es la función de onda
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
 \begin{equation}
 \label{cosWave}
     u(\mathbf{r},t) = a(\mathbf{r}) \cos\left[2\pi \nu t + \varphi(\mathbf{r})\right].
 \end{equation} 
 }
 
+\noindent
 donde
 \begin{align*}
     a(\mathbf{r}) &= \text{amplitud}, \\
@@ -299,10 +325,11 @@ Sólo consideraremos luz monocromática. Es decir, idealizaremos a los haces de 
     \label{fig:opticalWaves}
 \end{figure}
 
-Cabe destacar que esta ecuación armónica en el tiempo no describe por completo a una onda de luz. Para lograrlo, conviene utilizar una representación compleja, cuya parte real seguirá coincidiendo con~\ref{cosWave}. El modelo matemático definitivo para el resto del capítulo es la ecuación
+Cabe destacar que esta ecuación armónica en el tiempo no describe por completo a una onda de luz. Para lograrlo, conviene utilizar una representación compleja, cuya parte real seguirá coincidiendo con~\ref{cosWave}. El modelo matemático definitivo para el resto del capítulo es la \textbf{función de onda compleja}
 
 {
-\Large
+\large
+\setlength{\belowdisplayshortskip}{18pt}
 \begin{equation}
 \label{complexWave}
     U(\mathbf{r},t)
@@ -311,10 +338,11 @@ Cabe destacar que esta ecuación armónica en el tiempo no describe por completo
 }
 
 \noindent
-donde
+que también satisface la ecuación de onda, donde además
 
 {
 \large
+\setlength{\belowdisplayshortskip}{18pt}
 \begin{equation}
     u(\mathbf{r},t) = \operatorname{Re}\{U(\mathbf{r},t)\}
     = \frac{1}{2}\left[U(\mathbf{r},t) + U^*(\mathbf{r},t)\right]
@@ -323,6 +351,26 @@ donde
 
 \noindent
 y la operación $^*$ representa el conjugado complejo.
+
+Esta forma de describir las ondas de luz nos facilitará el análisis de propiedades como la fase, amplitud, intensidad y potencia óptica. Por ejemplo, podemos reescribir la función de onda compleja como 
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    U(\mathbf{r},t) = U(\mathbf{r})e^{j2\pi\nu t}
+\end{equation}
+}
+
+\noindent
+para obtener un factor independiente del tiempo $U(\mathbf{r}) = a(\mathbf{r})e^{j\varphi(\mathbf{r})}$, denominado \textbf{amplitud compleja} de la onda. Así, para una posición $\mathbf{r}$ determinada, este factor será una variable compleja cuyo módulo $\left|U(\mathbf{r})\right|=a(\mathbf{r})$ corresponde a la amplitud de la onda y cuyo argumento $\arg\left\{U(\mathbf{r})\right\}=\varphi(\mathbf{r})$ corresponde a su fase. Se puede ver representado en la figura~\ref{fig:waveFunctions}(b).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figuras/fisica/wavefunctions.png}
+    \caption{Representaciones de una onda monocromática en una posición fija $\mathbf{r}$: (a) la función de onda $u(t)$, armónica en el tiempo. (b) la amplitud compleja $U = a e^{j\varphi}$ es un fasor fijo. (c) la función de onda compleja $U(t) = U e^{j2\pi\nu t}$, un fasor que rota con una velocidad angular $\omega = 2\pi\nu$ radianes/s. Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
+    \label{fig:waveFunctions}
+\end{figure}
 
 Las ondas policromáticas (por ejemplo, los pulsos de luz) tienen una dependencia temporal que no es armónica como lo es en el caso de las ondas monocromáticas. A pesar de ello, pueden expresarse como una superposición de ondas monocromáticas de distintas frecuencias. La transformada de Fourier nos permite descomponer una función arbitraria del tiempo en una integral de componentes armónicas, cada una caracterizada por una frecuencia, amplitud y fase. De esta manera, conociendo cómo se propagan las ondas monocromáticas en el espacio libre y a través de distintos componentes ópticos, es posible determinar el comportamiento de un sistema óptico frente a luz policromática mediante el principio de superposición. No profundizaremos en la descripción matemática de este tipo de luz, pero puede resultar útil en aplicaciones que buscan aprovechar distintas longitudes de onda para procesar información en paralelo, como ocurre en la multiplexación por división de longitud de onda (Wavelength-Division Multiplexing, WDM).
 
