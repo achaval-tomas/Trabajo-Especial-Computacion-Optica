@@ -372,6 +372,46 @@ para obtener un factor independiente del tiempo $U(\mathbf{r}) = a(\mathbf{r})e^
     \label{fig:waveFunctions}
 \end{figure}
 
+La \textbf{intensidad óptica} $I(\mathbf{r}, t)$ cuantifica la potencia por unidad de área (en $watts/cm^2$) y es proporcional al promedio del cuadrado de la función de onda sobre un intervalo de tiempo extenso en comparación al de un ciclo de la onda ($1/\nu$). Esto sería
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    I(\mathbf{r},t) = 2\langle u^2(\mathbf{r},t) \rangle
+\end{equation}
+}
+
+\noindent
+donde la operación $\langle \cdot \rangle$ denota el promedio antes mencionado. Si utilizamos aquí la función de onda~\ref{cosWave}, obtenemos
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+\begin{aligned}
+    2u^2(\mathbf{r}, t)
+    &= 2a^2(\mathbf{r}) \cos^2 \left[ 2\pi\nu t + \varphi(\mathbf{r}) \right] \\
+    &= |U(\mathbf{r})|^2 \left\{ 1 + \cos \left( 2 \left[ 2\pi\nu t + \varphi(\mathbf{r}) \right] \right) \right\}
+\end{aligned}
+\end{equation}
+}
+
+\noindent
+donde tomar un promedio sobre un período de tiempo lo suficientemente extenso anula el último término, dejándonos con 
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    I(\mathbf{r}) = \left| U(\mathbf{r}) \right|^2
+    \tag*{\makebox[10pt][r]{Intensidad Óptica}}
+\end{equation}
+}
+
+Si integramos la intensidad óptica sobre un área A perpendicular a la dirección de propagación de la luz, obtenemos la \textbf{potencia óptica} $P(t)$ que pasa por allí (unidades de $watts$). Si la volvemos a integrar sobre un período de tiempo, obtenemos \textbf{energía óptica} $E$ acumulada en ese período (unidades de $joules$).
+
+
 Las ondas policromáticas (por ejemplo, los pulsos de luz) tienen una dependencia temporal que no es armónica como lo es en el caso de las ondas monocromáticas. A pesar de ello, pueden expresarse como una superposición de ondas monocromáticas de distintas frecuencias. La transformada de Fourier nos permite descomponer una función arbitraria del tiempo en una integral de componentes armónicas, cada una caracterizada por una frecuencia, amplitud y fase. De esta manera, conociendo cómo se propagan las ondas monocromáticas en el espacio libre y a través de distintos componentes ópticos, es posible determinar el comportamiento de un sistema óptico frente a luz policromática mediante el principio de superposición. No profundizaremos en la descripción matemática de este tipo de luz, pero puede resultar útil en aplicaciones que buscan aprovechar distintas longitudes de onda para procesar información en paralelo, como ocurre en la multiplexación por división de longitud de onda (Wavelength-Division Multiplexing, WDM).
 
 \subsection{La luz como onda electromagnética}
