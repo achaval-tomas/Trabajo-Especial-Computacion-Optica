@@ -466,7 +466,14 @@ Las ondas policromáticas (por ejemplo, los pulsos de luz) tienen una dependenci
 
 \subsection{La luz como onda electromagnética}
 
-Se representa a la luz como dos ondas que describen un campo eléctrico y magnético que avanzan a la par de manera ortogonal. 
+Resulta que el modelo matemático dado en la sección anterior no es suficiente para explicar en detalle fenómenos como la propagación de la luz a través de guías de onda. Para ello utilizaremos la óptica electromagnética. Al igual que las ondas de radio y los rayos X, como se muestra en la figura~\ref{fig:electromagneticSpectrum}, aquí veremos a la luz como un fenómeno electromagnético que se describe mediante una teoría vectorial de ondas. La radiación electromagnética se propaga en forma de dos ondas vectoriales acopladas mutuamente: una onda de campo eléctrico y una onda de campo magnético. Así, el enfoque de la luz en forma de ondas no es más que una aproximación escalar de la teoría electromagnética más completa.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figuras/fisica/frequencies.png}
+    \caption{El espectro electromagnético, desde las bajas frecuencias (longitudes de onda largas) hasta las altas frecuencias (longitudes de onda cortas). Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
+    \label{fig:electromagneticSpectrum}
+\end{figure}
 
 \section{Interferencia}
 
@@ -520,7 +527,7 @@ donde $\varphi = \varphi_2 - \varphi_1$.
 
 Así, es claro que la intensidad de la suma de dos ondas no es la suma de sus intensidades. Hay un término adicional que depende del desfasaje entre las dos ondas y puede ser positivo o negativo. En caso de ser positivo, el fenómeno es conocido como \textbf{interferencia constructiva} y en caso contrario, \textbf{interferencia destructiva}. Por ejemplo, dos ondas de la misma intensidad desfasadas por una cantidad $\varphi = \pi$ hacen que la intensidad resultante sea $0$ por interferencia destructiva total.
 
-Entonces, si uno logra controlar el desfasaje entre dos ondas y luego las interfiere, es posible controlar la intensidad resultante. De aquí surge la idea de implementar lógica digital utilizando luz, donde la intensidad resultante representa $1$s y $0$s dependiendo de si supera o no algún umbral preestablecido. En la siguiente sección estudiaremos dispositivos que aprovechan este fenómeno tales como el Interferómetro Mach-Zehnder, muy utilizado tanto en comunicaciones como en computación óptica.
+Entonces, si uno logra controlar el desfasaje entre dos ondas y luego las interfiere, es posible controlar la intensidad resultante. De aquí surge la idea de implementar lógica digital utilizando luz, donde la intensidad resultante representa $1$s y $0$s dependiendo de si supera o no algún umbral preestablecido. En la siguiente sección estudiaremos dispositivos que aprovechan este fenómeno tales como el Interferómetro Mach-Zehnder, muy utilizado tanto en comunicaciones como en computación óptica. Notar que también se puede aprovechar el fenómeno de otras formas, por ejemplo midiendo la intensidad resultante para calcular el desfasaje entre dos ondas.
 
 \subsection{No linealidades}
 
