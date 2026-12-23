@@ -271,6 +271,7 @@ ya que $\theta_1 = \theta_c$ es el punto exacto donde $n_1\sin\theta_c = n2$ y p
 Una forma de transmitir datos binarios a través de una guía de luz es representar los '1's con pulsos de luz y los '0's con su ausencia. Visualmente dentro de esta teoría, sería un rayo entrecortado que viaja por un medio hasta llegar a un detector que mide la duración de cada intervalo de presencia o ausencia de luz para convertirlos en secuencias de unos y ceros. Este tipo de codificación "on-off" no es el más común en las comunicaciones ópticas pero se acerca a lo utilizado en la computación óptica digital, aunque la interacción entre estos pulsos y la lógica que se implementa con ellos no puede ser explicada con esta visión geométrica. Para ello debemos avanzar a una teoría menos abstracta.
 
 \subsection{La luz en forma de ondas}
+\label{scalarWaveTheory}
 
 Uno de los principales fenómenos ópticos con los que se implementan operaciones lógicas es la interferencia, y ocurre cuando dos haces de luz se superponen en un medio. La teoría anterior no nos permite explicarlo, por lo que ahora modelaremos a la luz como una función escalar llamada \textbf{función de onda} la cual satisface una ecuación diferencial de segundo orden llamada \textbf{ecuación de onda}. 
 
@@ -359,6 +360,7 @@ Esta forma de describir las ondas de luz nos facilitará el análisis de propied
 \setlength{\belowdisplayshortskip}{18pt}
 \begin{equation}
     U(\mathbf{r},t) = U(\mathbf{r})e^{j2\pi\nu t}
+    \label{complexAmplitudeForm}
 \end{equation}
 }
 
@@ -411,8 +413,56 @@ donde tomar un promedio sobre un período de tiempo lo suficientemente extenso a
 
 Si integramos la intensidad óptica sobre un área A perpendicular a la dirección de propagación de la luz, obtenemos la \textbf{potencia óptica} $P(t)$ que pasa por allí (unidades de $watts$). Si la volvemos a integrar sobre un período de tiempo, obtenemos \textbf{energía óptica} $E$ acumulada en ese período (unidades de $joules$).
 
+Al substituir la expresión~\ref{complexAmplitudeForm} en la ecuación de onda, se obtiene una ecuación diferencial para la amplitud compleja $U(\mathbf{r})$:
 
-Las ondas policromáticas (por ejemplo, los pulsos de luz) tienen una dependencia temporal que no es armónica como lo es en el caso de las ondas monocromáticas. A pesar de ello, pueden expresarse como una superposición de ondas monocromáticas de distintas frecuencias. La transformada de Fourier nos permite descomponer una función arbitraria del tiempo en una integral de componentes armónicas, cada una caracterizada por una frecuencia, amplitud y fase. De esta manera, conociendo cómo se propagan las ondas monocromáticas en el espacio libre y a través de distintos componentes ópticos, es posible determinar el comportamiento de un sistema óptico frente a luz policromática mediante el principio de superposición. No profundizaremos en la descripción matemática de este tipo de luz, pero puede resultar útil en aplicaciones que buscan aprovechar distintas longitudes de onda para procesar información en paralelo, como ocurre en la multiplexación por división de longitud de onda (Wavelength-Division Multiplexing, WDM).
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    \nabla^2 U + k^2 U = 0
+    \tag*{\makebox[10pt][r]{Ecuación de Helmholtz}}
+\end{equation}
+}
+
+\noindent
+donde $k = \frac{2\pi\nu}{c} = \frac{\omega}{c}$ es llamado \textbf{número de onda}. Las distintas soluciones de esta ecuación describirán la amplitud de posibles ondas de luz. Una de las soluciones más sencillas es la onda plana. Su amplitud compleja está dada por
+
+{
+\Large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    U(\mathbf{r}) = A e^{-j\mathbf{k}\cdot\mathbf{r}}
+    = A e^{-j(k_x x + k_y y + k_z z)}
+\end{equation}
+}
+
+\noindent
+donde $A$ es una constante conocida como la \textbf{envolvente compleja} y $\mathbf{k} = (k_x, k_y, k_z)$ es llamado \textbf{vector de onda}, cuya magnitud es el número de onda $k$.
+
+La fase de este tipo de ondas es tal que se generan superficies de fase constante separadas por una distancia $\lambda = 2\pi/k = c/\nu$ conocida como \textbf{longitud de onda}. Estas superficies son planos perpendiculares a la dirección de propagación dada por el vector de onda $\mathbf{k}$. La intensidad de esta onda es $I(\mathbf{r}) = \left|A\right|^2$ para todas las posiciones, dejando en claro que es una idealización.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1\textwidth]{figuras/fisica/planar_wave.png}
+    \caption{La función de onda de una onda plana que se propaga en la dirección $z$ es una función periódica con respecto a la posición, con período espacial $\lambda$, y es función periódica en el tiempo, con período temporal $\frac{1}{\nu}$. Las superficies de fase constante (frentes de onda) forman un conjunto de planos paralelos normales al eje de propagación. Diagrama extraído de \textit{Fundamentals of Photonics}~\cite{FundamentalsOfPhotonics}.}
+    \label{fig:planarWave}
+\end{figure}
+
+Cuando una onda monocromática se propaga a través de medios con diferentes índices de refracción, su frecuencia permanece constante, pero su velocidad, longitud de onda y número de onda se ven afectados:
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    c = \frac{c_0}{n},
+    \qquad
+    \lambda = \frac{\lambda_0}{n},
+    \qquad
+    k = n k_0.
+\end{equation}
+}
+
+Las ondas policromáticas (por ejemplo, los pulsos de luz) tienen una dependencia temporal que no es armónica como lo es en el caso de las ondas monocromáticas idealizadas. A pesar de ello, pueden expresarse como una superposición de ondas monocromáticas de distintas frecuencias. La transformada de Fourier nos permite descomponer una función arbitraria del tiempo en una integral de componentes armónicas, cada una caracterizada por una frecuencia, amplitud y fase. De esta manera, conociendo cómo se propagan las ondas monocromáticas en el espacio libre y a través de distintos componentes ópticos, es posible determinar el comportamiento de un sistema óptico frente a luz policromática mediante el principio de superposición. No profundizaremos en la descripción matemática de este tipo de luz, pero puede resultar útil en aplicaciones que buscan aprovechar distintas longitudes de onda para procesar información en paralelo, como ocurre en la multiplexación por división de longitud de onda (Wavelength-Division Multiplexing, WDM).
 
 \subsection{La luz como onda electromagnética}
 
@@ -420,9 +470,64 @@ Se representa a la luz como dos ondas que describen un campo eléctrico y magné
 
 \section{Interferencia}
 
+Estudiaremos el fenómeno de interferencia utilizando la teoría de la luz en forma de ondas explicada en la sección~\ref{scalarWaveTheory}. Cuando dos ondas de luz coexisten en un mismo espacio, la función de onda en esa región es la suma de sus funciones de onda individuales. Si además ambas tienen la misma frecuencia, este principio de superposición se mantiene para sus amplitudes complejas. Es decir, cuando se superponen dos ondas monocromáticas con frecuencia $\nu$ y amplitudes complejas $U_1(\mathbf{r})$ y $U_2(\mathbf{r})$, se obtiene una onda tambíen monocromática con frecuencia $\nu$ cuya amplitud compleja es
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    U(\mathbf{r}) = U_1(\mathbf{r}) + U_2(\mathbf{r})
+\end{equation}
+}
+
+Las intensidades de las ondas componentes son $I_1 = |U_1|^2$ e $I_2 = |U_2|^2$, mientras que la intensidad de la onda total es
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    I = |U|^2 = |U_1 + U_2|^2 = |U_1|^2 + |U_2|^2 + U_1^*U_2 + U_1U_2^*.
+    \label{superposedIntensity}
+\end{equation}
+}
+
+\noindent
+Sustituyendo
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    U_1 = \sqrt{I_1}\exp(j\varphi_1)
+    \qquad \text{y} \qquad
+    U_2 = \sqrt{I_2}\exp(j\varphi_2)
+\end{equation}
+}
+
+\noindent
+en la ecuación~\ref{superposedIntensity}, donde $\varphi_1$ y $\varphi_2$ son las fases de las dos ondas, obtenemos
+
+{
+\large
+\setlength{\belowdisplayshortskip}{18pt}
+\begin{equation}
+    I = I_1 + I_2 + 2\sqrt{I_1 I_2}\cos\varphi
+    \tag*{Ecuación de Interferencia}
+\end{equation}
+}
+
+\noindent
+donde $\varphi = \varphi_2 - \varphi_1$.
+
+Así, es claro que la intensidad de la suma de dos ondas no es la suma de sus intensidades. Hay un término adicional que depende del desfasaje entre las dos ondas y puede ser positivo o negativo. En caso de ser positivo, el fenómeno es conocido como \textbf{interferencia constructiva} y en caso contrario, \textbf{interferencia destructiva}. Por ejemplo, dos ondas de la misma intensidad desfasadas por una cantidad $\varphi = \pi$ hacen que la intensidad resultante sea $0$ por interferencia destructiva total.
+
+Entonces, si uno logra controlar el desfasaje entre dos ondas y luego las interfiere, es posible controlar la intensidad resultante. De aquí surge la idea de implementar lógica digital utilizando luz, donde la intensidad resultante representa $1$s y $0$s dependiendo de si supera o no algún umbral preestablecido. En la siguiente sección estudiaremos dispositivos que aprovechan este fenómeno tales como el Interferómetro Mach-Zehnder, muy utilizado tanto en comunicaciones como en computación óptica.
+
 \subsection{No linealidades}
 
 \section{Dispositivos ópticos básicos}
+
+Sección 2.4 del libro
+Interferómetros, ecuación 2.5-6
 
 \begin{itemize}[nosep]
     \item Guia de onda
